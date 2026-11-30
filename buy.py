@@ -1,5 +1,11 @@
 """Get one OVH VPS-3 in Europe the moment it is in stock.
 
+Round 3, owner 2026-11-30: „Ustaw mi bota który kupi Server vps-3 w dowolnym kraju w Europie lub wielką Brytania w ovh”: a SECOND,
+new VPS-3 (the first one, ordered 2026-11-16, runs; no upgrade), any European datacenter or London, cap 80 PLN with tax as in round 2.
+Lock of this round: an issue labelled `vps3-second-bought`.
+
+Round 2:
+
 Owner 2026-11-16: „sprawdzał czy oferta VPS-3 z serwerem w Europie jest dostępna a jak się pojawi to ma ją kupić z systemem Linux”;
 „Rozliczenie miesięczne, lokalizacja dowolna oby Europa, cena maks 100zl, tak ubuntu”; then „1. Zgoda, 2. Londyn też, 3. Dajmy 80zl”
 (the upgrade first, London counts, the cap is 80). The VPS-2 this bot bought on 2026-11-04 runs
@@ -27,7 +33,7 @@ DRY_RUN = os.environ.get("DRY_RUN") == "1"
 # Then (same night): „To zrób zeby mógł kupić też vps-2 drugi. Lepszy rydz jak nic”, „drugi vps-2 ma nie wykluczyć Update lub zakupu
 # vps-3”: a second VPS-2 is a fallback with its own lock; it never stops the VPS-3, and it is not bought once the VPS-3 is.
 # (plan, name, cap with tax, lock label, try the in-place upgrade first). VPS-2 was 36.20 net (44.53 with tax) on 2026-11-03.
-PLANS = [("vps-2027-model3", "VPS-3", 80.0, "vps3-bought", True), ("vps-2027-model2", "VPS-2", 50.0, "vps2-second-bought", False)]
+PLANS = [("vps-2027-model3", "VPS-3", 80.0, "vps3-second-bought", False)]
 OS = "Ubuntu 24.04"
 # „Lokalizacja dowolna oby Europa”, in the order tried when several have stock.
 EUROPE = ["DE", "WAW", "GRA", "SBG", "EU-WEST-RBX", "EU-SOUTH-MIL", "UK"]
@@ -127,7 +133,7 @@ def main() -> int:
         print("credential status:", cred.get("status"), "rules:", [f"{r['method']} {r['path']}" for r in cred.get("rules", [])])
     errors = []
     ordered = False
-    got_vps3 = already_bought("vps3-bought")
+    got_vps3 = False  # round 3 has no fallback plan
     for plan, name, cap, lock, upgrade_first in PLANS:
         places = [dc for dc in EUROPE if [plan, dc] in seen]
         if not places:
