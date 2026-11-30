@@ -32,7 +32,7 @@ jobs:
           for plan in vps-2027-model3; do
             json=$(curl -sf --max-time 20 "https://eu.api.ovh.com/v1/vps/order/rule/datacenter?ovhSubsidiary=PL&planCode=$plan" || echo '{}')
             for dc in $(echo "$json" | jq -r '.datacenters[]? | select(.linuxStatus=="available") | .datacenter'); do
-              case "$dc" in DE|WAW|GRA|SBG|EU-WEST-RBX|EU-SOUTH-MIL|UK) found="$found $plan@$dc" ;; esac
+              case "$dc" in DE|WAW|GRA|SBG|EU-WEST-RBX|EU-SOUTH-MIL|UK|SGP) found="$found $plan@$dc" ;; esac
             done
           done
           if [ "${{ inputs.dry_run }}" = "true" ] && [ -n "${{ inputs.force_found }}" ]; then found=" ${{ inputs.force_found }}"; fi

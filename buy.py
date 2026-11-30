@@ -36,7 +36,8 @@ DRY_RUN = os.environ.get("DRY_RUN") == "1"
 PLANS = [("vps-2027-model3", "VPS-3", 80.0, "vps3-second-bought", False)]
 OS = "Ubuntu 24.04"
 # „Lokalizacja dowolna oby Europa”, in the order tried when several have stock.
-EUROPE = ["DE", "WAW", "GRA", "SBG", "EU-WEST-RBX", "EU-SOUTH-MIL", "UK"]
+# Owner 2026-12-01 („Tak”): Singapore too, after Europe and London (a server for agents only; no user data on it).
+EUROPE = ["DE", "WAW", "GRA", "SBG", "EU-WEST-RBX", "EU-SOUTH-MIL", "UK", "SGP"]
 # The server to upgrade in place: the VPS-2 with the project's check runners (its host name on the box).
 UPGRADE_SERVICE = "vps-9d39ebe7"
 
